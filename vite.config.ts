@@ -11,11 +11,27 @@ export default defineConfig(({ mode }) => {
   const emitSourcemaps = mode === 'development'
   const githubRepository = process.env.GITHUB_REPOSITORY
   const githubRepositoryName = githubRepository?.split('/')[1]
-  const basePath = process.env.FIGMA_PUBLIC_URL
-    ? `${process.env.FIGMA_PUBLIC_URL.replace(/\/$/, '')}/`
-    : githubRepositoryName
-      ? `/${githubRepositoryName}/`
-      : '/'
+  const figmaPublicUrl = process.env.FIGMA_PUBLIC_URL
+
+  function resolveBasePath() {
+    if (figmaPublicUrl) {
+      try {
+        const publicPathname = new URL(figmaPublicUrl).pathname.replace(/\/$/, '')
+        if (publicPathname && publicPathname !== '/') {
+          return `${publicPathname}/`
+        }
+      } catch {
+        const normalized = figmaPublicUrl.replace(/\/$/, '')
+        if (normalized && normalized !== '/') {
+          return `${normalized}/`
+        }
+      }
+    }
+
+    return githubRepositoryName ? `/${githubRepositoryName}/` : '/'
+  }
+
+  const basePath = resolveBasePath()
 
   return {
     base: basePath,
