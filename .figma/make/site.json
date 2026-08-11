@@ -1,0 +1,14 @@
+{
+  "title": "Suspeito: Palpite",
+  "description": "Generate and share creative guesses or predictions for suspects in mystery games or investigations, enhancing user engagement and fun.",
+  "icons": {
+    "icon": "favicon.svg"
+  },
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
